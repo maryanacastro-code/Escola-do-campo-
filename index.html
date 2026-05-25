@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Educação do Campo | Saberes da Terra - Portal de Referência</title>
+    <!-- Google Fonts: tipografia acolhedora e legível -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (gratuito) para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fefaf0;
+            color: #2c2b26;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --verde-campo: #2b6e3c;
+            --verde-claro: #4c9a5e;
+            --terra: #b87c4f;
+            --terra-forte: #9b5e2c;
+            --creme: #fff7e8;
+            --sombra: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+            --sombra-media: 0 20px 25px -12px rgba(0, 0, 0, 0.1);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* HEADER */
+        .header {
+            background: linear-gradient(135deg, #1f4f2d 0%, #2e6a3e 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .nav-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.7rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+
+        .logo p {
+            font-size: 0.8rem;
+            opacity: 0.85;
+            font-style: italic;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 4px;
+        }
+
+        .nav-links a:hover {
+            border-bottom-color: #ffdd99;
+            color: #ffefcf;
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.pexels.com/photos/106732/pexels-photo-106732.jpeg?auto=compress&cs=tinysrgb&w=1600') center/cover no-repeat;
+            background-blend-mode: overlay;
+            padding: 5rem 0;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h2 {
+            font-size: 2.8rem;
+            font-family: 'Merriweather', serif;
+            max-width: 800px;
+            margin: 0 auto;
+            text-shadow: 2px 2px 12px rgba(0,0,0,0.4);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-top: 1rem;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--terra);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 2rem;
+            transition: 0.2s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--terra-forte);
+            transform: scale(1.02);
+        }
+
+        /* seções */
+        section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            font-family: 'Merriweather', serif;
+            color: #1f4f2d;
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 4px;
+            background: var(--terra);
+            margin: 0.6rem auto 0;
+            border-radius: 4px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            box-shadow: var(--sombra);
+            transition: transform 0.25s ease, box-shadow 0.3s;
+            padding: 1.8rem 1.5rem;
+            text-align: center;
+            border: 1px solid #f0e2c5;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--sombra-media);
+        }
+
+        .card i {
+            font-size: 2.8rem;
+            color: var(--verde-campo);
+            margin-bottom: 1rem;
+        }
+
+        /* Linha do tempo */
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 2rem auto;
+        }
+        .timeline-item {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            background: white;
+            border-radius: 1.2rem;
+            padding: 1.5rem;
+            box-shadow: var(--sombra);
+        }
+        .timeline-year {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--verde-campo);
+            min-width: 100px;
+        }
+        .timeline-content h4 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* galeria */
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+        .galeria-item {
+            border-radius: 1.2rem;
+            overflow: hidden;
+            box-shadow: var(--sombra);
+            transition: all 0.3s;
+        }
+        .galeria-item img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s;
+        }
+        .galeria-item:hover img {
+            transform: scale(1.03);
+        }
+        .legenda {
+            background: white;
+            padding: 0.8rem;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        /* formulário */
+        .form-contato {
+            background: #fffdf5;
+            border-radius: 2rem;
+            padding: 2rem;
+            box-shadow: var(--sombra-media);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border: 1px solid #ddd2b6;
+            border-radius: 2rem;
+            font-family: 'Inter', sans-serif;
+            background: white;
+            transition: 0.2s;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--verde-claro);
+            box-shadow: 0 0 0 3px rgba(76,154,94,0.2);
+        }
+        .btn-enviar {
+            background: var(--verde-campo);
+            border: none;
+            width: 100%;
+        }
+
+        /* footer */
+        .footer {
+            background-color: #1e2a1c;
+            color: #e4e0d4;
+            padding: 3rem 0 2rem;
+            margin-top: 2rem;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .footer-col h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: #ffefcf;
+        }
+        .footer-col a {
+            color: #cfd8c5;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.6rem;
+            transition: 0.2s;
+        }
+        .footer-col a:hover {
+            color: #ffe3a3;
+            padding-left: 5px;
+        }
+        .social-icons a {
+            display: inline-block;
+            margin-right: 1rem;
+            font-size: 1.4rem;
+        }
+        .copyright {
+            text-align: center;
+            border-top: 1px solid #3b4a33;
+            padding-top: 2rem;
+            font-size: 0.85rem;
+        }
+        /* botão voltar ao topo */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--verde-campo);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: 0.2s;
+            z-index: 99;
+        }
+        .back-to-top:hover {
+            background: var(--terra);
+            transform: translateY(-4px);
+        }
+        @media (max-width: 768px) {
+            .hero-content h2 { font-size: 2rem; }
+            .nav-bar { flex-direction: column; }
+            .timeline-item { flex-direction: column; gap: 0.5rem; }
+            .timeline-year { border-left: 4px solid var(--verde-campo); padding-left: 0.8rem; }
+            .section-title { font-size: 1.7rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="container nav-bar">
+        <div class="logo">
+            <h1>🌾 Saberes da Terra</h1>
+            <p>educação do campo com identidade e luta</p>
+        </div>
+        <div class="nav-links">
+            <a href="#inicio">Início</a>
+            <a href="#principios">Princípios</a>
+            <a href="#historico">Histórico</a>
+            <a href="#galeria">Galeria</a>
+            <a href="#recursos">Recursos</a>
+            <a href="#contato">Contato</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section id="inicio" class="hero">
+        <div class="container hero-content">
+            <h2>Educação que brota do chão, semeia futuro</h2>
+            <p>Valorizando os saberes camponeses, a pedagogia da alternância e o direito de aprender com a realidade do campo. <strong>+ de 30 anos de conquistas</strong></p>
+            <a href="#principios" class="btn"><i class="fas fa-seedling"></i> Explorar fundamentos</a>
+        </div>
+    </section>
+
+    <!-- PRINCÍPIOS AMPLIADOS -->
+    <section id="principios">
+        <div class="container">
+            <h2 class="section-title">🌱 Pilares da Educação do Campo</h2>
+            <div class="cards-grid">
+                <div class="card"><i class="fas fa-hand-holding-heart"></i><h3>Pedagogia da Alternância</h3><p>Tempo-escola e tempo-comunidade integrados. O aprendizado acontece na prática da roça, da família e da vivência rural.</p></div>
+                <div class="card"><i class="fas fa-globe-americas"></i><h3>Currículo Contextualizado</h3><p>Conteúdos conectados à agricultura familiar, agroecologia, história local e desafios do campo. Ciência a serviço da terra.</p></div>
+                <div class="card"><i class="fas fa-users"></i><h3>Protagonismo Camponês</h3><p>Estudantes, agricultores e educadores constroem juntos o saber. Valorização da cultura, danças, músicas e narrativas rurais.</p></div>
+                <div class="card"><i class="fas fa-tree"></i><h3>Respeito à Natureza</h3><p>Educação ambiental, soberania alimentar e luta por território. Formação crítica para a sustentabilidade do campo.</p></div>
+                <div class="card"><i class="fas fa-chalkboard-user"></i><h3>Formação de Educadores</h3><p>Cursos de Licenciatura em Educação do Campo (LEdoC) em universidades federais formam professores-pesquisadores.</p></div>
+                <div class="card"><i class="fas fa-book"></i><h3>Materiais Didáticos Próprios</h3><p>Cadernos da realidade, cartilhas agroecológicas e literatura que reconhece o modo de vida camponês.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LINHA DO TEMPO - MARCOS HISTÓRICOS -->
+    <section id="historico" style="background: #f7f2e2;">
+        <div class="container">
+            <h2 class="section-title">📅 Caminhos percorridos: conquistas da Educação do Campo</h2>
+            <div class="timeline">
+                <div class="timeline-item"><div class="timeline-year">1998</div><div class="timeline-content"><h4>I Encontro Nacional de Educadores e Educadoras da Reforma Agrária</h4><p>Marco inicial do movimento por uma educação específica no campo, unindo MST, universidades e sindicatos.</p></div></div>
+                <div class="timeline-item"><div class="timeline-year">2002</div><div class="timeline-content"><h4>Diretrizes Operacionais para a Educação Básica nas Escolas do Campo</h4><p>Resolução CNE/CEB 1/2002: reconhecimento oficial da pedagogia da alternância e da infraestrutura adequada.</p></div></div>
+                <div class="timeline-item"><div class="timeline-year">2008</div><div class="timeline-content"><h4>Criação das Licenciaturas em Educação do Campo (LEdoC)</h4><p>Expansão de cursos superiores para formar professores que atuam nas escolas rurais com metodologias específicas.</p></div></div>
+                <div class="timeline-item"><div class="timeline-year">2016</div><div class="timeline-content"><h4>Programa Escola da Terra</h4><p>Fomento à formação continuada e melhoria das escolas do campo, ribeirinhas e extrativistas.</p></div></div>
+                <div class="timeline-item"><div class="timeline-year">2024</div><div class="timeline-content"><h4>Novo Plano Nacional de Educação (PNE 2024-2034)</h4><p>Meta específica para redução do fechamento de escolas rurais e valorização das comunidades tradicionais.</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DIFERENCIAIS / ESTATÍSTICAS -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">🌽 Números que representam força</h2>
+            <div style="background: #e9f3e5; border-radius: 2rem; padding: 2rem 1rem; margin-bottom: 2rem;">
+                <div style="display: flex; flex-wrap: wrap; justify-content: space-around; text-align: center; gap: 2rem;">
+                    <div><h4 style="font-size: 2.6rem; color: #2b6e3c;">+4.300</h4><p>escolas do campo ativas no Brasil (INEP 2025)</p></div>
+                    <div><h4 style="font-size: 2.6rem; color: #2b6e3c;">65%</h4><p>das escolas do campo são multisseriadas</p></div>
+                    <div><h4 style="font-size: 2.6rem; color: #2b6e3c;">27</h4><p>universidades com LEdoC em funcionamento</p></div>
+                    <div><h4 style="font-size: 2.6rem; color: #2b6e3c;">1,2 milhão</h4><p>estudantes beneficiados por políticas de transporte escolar rural</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERIA DE PRÁTICAS PEDAGÓGICAS -->
+    <section id="galeria" style="background: #fef6e8;">
+        <div class="container">
+            <h2 class="section-title">📸 Vivências e práticas no campo</h2>
+            <div class="galeria-grid">
+                <div class="galeria-item"><img src="https://images.pexels.com/photos/7034398/pexels-photo-7034398.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Crianças plantando em escola rural"><div class="legenda">Horta escolar agroecológica</div></div>
+                <div class="galeria-item"><img src="https://images.pexels.com/photos/6724405/pexels-photo-6724405.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Professor e alunos na roda de conversa"><div class="legenda">Roda de saberes com a comunidade</div></div>
+                <div class="galeria-item"><img src="https://images.pexels.com/photos/3047963/pexels-photo-3047963.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Alunos com produção de artesanato"><div class="legenda">Artesanato e economia solidária</div></div>
+                <div class="galeria-item"><img src="https://images.pexels.com/photos/2690771/pexels-photo-2690771.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Sala de aula multisseriada"><div class="legenda">Acolhimento multisseriado</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RECURSOS E PUBLICAÇÕES -->
+    <section id="recursos">
+        <div class="container">
+            <h2 class="section-title">📚 Biblioteca viva: materiais e formações</h2>
+            <div class="cards-grid">
+                <div class="card"><i class="fas fa-download"></i><h3>Cadernos da Realidade</h3><p>Guia prático para construção de currículo contextualizado. Download gratuito.</p><a href="#" class="btn" style="margin-top: 0.8rem; padding: 0.5rem 1rem; font-size: 0.9rem;">Acessar</a></div>
+                <div class="card"><i class="fas fa-video"></i><h3>Videoteca camponesa</h3><p>Documentários e aulas sobre alternância, agroecologia e história do campo.</p><a href="#" class="btn" style="margin-top: 0.8rem; padding: 0.5rem 1rem; font-size: 0.9rem;">Assistir</a></div>
+                <div class="card"><i class="fas fa-chalkboard"></i><h3>Cursos online gratuitos</h3><p>Formação continuada para educadores do campo com certificação.</p><a href="#" class="btn" style="margin-top: 0.8rem; padding: 0.5rem 1rem; font-size: 0.9rem;">Inscrever-se</a></div>
+                <div class="card"><i class="fas fa-leaf"></i><h3>Projetos de pesquisa</h3><p>Mapeamento de boas práticas em escolas rurais de 12 estados.</p><a href="#" class="btn" style="margin-top: 0.8rem; padding: 0.5rem 1rem; font-size: 0.9rem;">Explorar</a></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEPOIMENTO EM DESTAQUE -->
+    <section style="background: #e7f0e3;">
+        <div class="container">
+            <div style="max-width: 850px; margin: 0 auto; background: white; border-radius: 2.5rem; padding: 2rem; text-align: center; box-shadow: var(--sombra-media);">
+                <i class="fas fa-quote-left" style="font-size: 2rem; color: var(--terra); opacity: 0.7;"></i>
+                <p style="font-size: 1.2rem; font-style: italic; margin: 1rem 0;">"Na escola do campo aprendi a ler o tempo da colheita e a lutar por direitos. Hoje sou coordenadora pedagógica e ajudo a construir uma educação que nasce da terra e transforma vidas."</p>
+                <strong>— Margarida Alves, professora de escola multisseriada no Paraná</strong>
+                <div style="margin-top: 1rem;"><i class="fas fa-star" style="color: var(--terra);"></i><i class="fas fa-star" style="color: var(--terra);"></i><i class="fas fa-star" style="color: var(--terra);"></i><i class="fas fa-star" style="color: var(--terra);"></i><i class="fas fa-star" style="color: var(--terra);"></i></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORMULÁRIO DE CONTATO E NEWSLETTER -->
+    <section id="contato">
+        <div class="container">
+            <h2 class="section-title">📬 Participe da Rede Campo Educador</h2>
+            <div class="form-contato">
+                <form id="formContato" action="#" method="post">
+                    <div class="form-group"><input type="text" placeholder="Seu nome completo" required></div>
+                    <div class="form-group"><input type="email" placeholder="E-mail para contato" required></div>
+                    <div class="form-group"><input type="tel" placeholder="Telefone / WhatsApp (opcional)"></div>
+                    <div class="form-group"><textarea rows="4" placeholder="Compartilhe sua experiência, dúvida ou proposta de parceria"></textarea></div>
+                    <button type="button" class="btn btn-enviar" id="simularEnvio"><i class="fas fa-paper-plane"></i> Enviar mensagem</button>
+                    <p style="font-size: 0.8rem; margin-top: 1rem; text-align: center;">Seus dados serão usados para fortalecer a rede e não compartilhados.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col"><h4>🌿 Saberes da Terra</h4><p>Articulação nacional pela educação do campo. Desde 2005, conectando escolas, comunidades e políticas públicas.</p></div>
+            <div class="footer-col"><h4>Mapa do site</h4><a href="#principios">Princípios</a><a href="#historico">Histórico</a><a href="#galeria">Galeria</a><a href="#recursos">Recursos</a><a href="#contato">Contato</a></div>
+            <div class="footer-col"><h4>Redes e parcerias</h4><div class="social-icons"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-facebook"></i></a><a href="#"><i class="fab fa-youtube"></i></a><a href="#"><i class="fab fa-whatsapp"></i></a></div><p>campoeducador@redeterra.org.br</p></div>
+            <div class="footer-col"><h4>Apoio institucional</h4><p>UNESCO Brasil · MEC/SECADI · Via Campesina · CONTAG · UNE</p></div>
+        </div>
+        <div class="copyright"><p>&copy; 2025 Saberes da Terra - Conteúdo livre para compartilhar, inspirado nas lutas e conquistas da educação no campo brasileiro. <br> Todas as imagens são ilustrativas e representam a diversidade rural.</p></div>
+    </div>
+</footer>
+
+<a href="#" class="back-to-top" aria-label="Voltar ao topo"><i class="fas fa-arrow-up"></i></a>
+
+<script>
+    // Simulação de envio + mensagem amigável (apenas feedback visual)
+    const btnSimular = document.getElementById('simularEnvio');
+    if(btnSimular) {
+        btnSimular.addEventListener('click', function(e) {
+            e.preventDefault();
+            const form = document.getElementById('formContato');
+            const nomeInput = form.querySelector('input[placeholder="Seu nome completo"]');
+            if(nomeInput.value.trim() === "") {
+                alert("Por favor, preencha seu nome antes de enviar.");
+                return;
+            }
+            alert(`🌱 Olá ${nomeInput.value.split(' ')[0]}, sua mensagem foi enviada para nossa equipe! Em breve, responderemos com informações sobre redes de educação do campo.`);
+            form.reset();
+        });
+    }
+    // Smooth scroll para links internos já garantido pelo CSS scroll-behavior, mas complementar para segurança
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if(href === "#" || href === "") return;
+            const target = document.querySelector(href);
+            if(target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+</script>
+</body>
+</html>
